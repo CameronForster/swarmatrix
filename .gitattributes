@@ -1,0 +1,17 @@
+.mulch/expertise/*.jsonl merge=union
+
+.seeds/issues.jsonl merge=union
+.seeds/templates.jsonl merge=union
+
+.canopy/prompts.jsonl merge=union
+.canopy/schemas.jsonl merge=union
+
+.sapling/session.jsonl merge=union
+
+# Git Bash launchers need LF even when core.autocrlf is enabled.
+bin/* text eol=lf
+# ...but the cmd.exe launchers beside them need CRLF.
+bin/*.cmd text eol=crlf
+
+# cmd.exe needs CRLF in batch files.
+*.bat text eol=crlf

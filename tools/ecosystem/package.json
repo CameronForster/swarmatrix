@@ -1,0 +1,7 @@
+{
+	"private": true,
+	"dependencies": {
+		"@os-eco/canopy-cli": "0.2.6",
+		"@os-eco/seeds-cli": "0.7.0"
+	}
+}

@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.tools/
+bun.lockb
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Overstory runtime state (in target projects)
+.overstory/worktrees/
+.overstory/logs/
+.overstory/mail.db
+.overstory/mail.db-wal
+.overstory/mail.db-shm
+.overstory/metrics.db
+.overstory/metrics.db-wal
+.overstory/metrics.db-shm
+.overstory/sessions.json
+.overstory/merge-queue.json
+
+# Test artifacts
+coverage/
+
+# Local credentials and machine-specific overrides
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+.npmrc
+.claude/settings.local.json
+config.local.yaml
+
+# Local agent runs, task history, and development state
+.overstory/
+.canopy/
+.mulch/
+.seeds/
+.sapling/
+.superpowers/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+artifacts/
+tmp/

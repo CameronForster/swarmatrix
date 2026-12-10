@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+}
+
+/*
+ * os-eco forest palette (overstory operator console)
+ *
+ * Source: ../../../branding/visual-spec.md
+ *   primary    → forest green   46,125,50  (overstory brand)
+ *   accent     → amber          255,183,77 (IDs, references, highlights)
+ *   muted      → stone gray     120,120,110
+ *
+ * Tool RGB triples live in `@/lib/brand` — never hardcode tool colors.
+ *
+ * Light vs dark deviation:
+ *   Light primary lifted from L=34% → L=36% so default buttons don't feel heavy.
+ *   Dark primary lifted to L=45% so the brand reads against a near-black canvas
+ *   while still passing AA contrast against white foreground (4.6:1).
+ *   The deeper 27,94,32 shade ships as `--primary-strong` for logo top-bars and
+ *   theme-color meta tags — closer to the rendered logo.png.
+ *
+ * Chart slots map to ecosystem tools (1-based: seeds, sapling, canopy, overstory,
+ * mulch). When greenhouse needs a slot, alias chart-2/sapling-or-seeds-equivalent.
+ */
+
+:root {
+	--radius: 0.5rem;
+	--background: hsl(0 0% 100%);
+	--foreground: hsl(140 25% 8%);
+	--card: hsl(0 0% 100%);
+	--card-foreground: hsl(140 25% 8%);
+	--popover: hsl(0 0% 100%);
+	--popover-foreground: hsl(140 25% 8%);
+	--primary: hsl(123 46% 36%);
+	--primary-foreground: hsl(0 0% 100%);
+	--primary-strong: hsl(123 55% 24%);
+	--secondary: hsl(80 18% 94%);
+	--secondary-foreground: hsl(140 25% 12%);
+	--muted: hsl(80 12% 95%);
+	--muted-foreground: hsl(60 4% 38%);
+	--accent: hsl(36 100% 65%);
+	--accent-foreground: hsl(28 60% 14%);
+	--destructive: hsl(0 75% 48%);
+	--destructive-foreground: hsl(0 0% 100%);
+	--success: hsl(123 43% 39%);
+	--success-foreground: hsl(0 0% 100%);
+	--warning: hsl(43 96% 50%);
+	--warning-foreground: hsl(28 60% 14%);
+	--border: hsl(80 12% 88%);
+	--input: hsl(80 12% 88%);
+	--ring: hsl(123 46% 40%);
+	--chart-1: hsl(89 46% 48%); /* seeds */
+	--chart-2: hsl(122 39% 49%); /* sapling */
+	--chart-3: hsl(123 43% 39%); /* canopy */
+	--chart-4: hsl(123 46% 34%); /* overstory */
+	--chart-5: hsl(29 53% 36%); /* mulch */
+}
+
+.dark {
+	--background: hsl(140 18% 6%);
+	--foreground: hsl(80 10% 92%);
+	--card: hsl(140 18% 6%);
+	--card-foreground: hsl(80 10% 92%);
+	--popover: hsl(140 18% 6%);
+	--popover-foreground: hsl(80 10% 92%);
+	--primary: hsl(122 39% 45%);
+	--primary-foreground: hsl(0 0% 100%);
+	--primary-strong: hsl(123 55% 24%);
+	--secondary: hsl(140 14% 14%);
+	--secondary-foreground: hsl(80 10% 92%);
+	--muted: hsl(140 14% 14%);
+	--muted-foreground: hsl(60 6% 65%);
+	--accent: hsl(36 90% 58%);
+	--accent-foreground: hsl(28 60% 12%);
+	--destructive: hsl(0 62% 45%);
+	--destructive-foreground: hsl(0 0% 100%);
+	--success: hsl(122 39% 49%);
+	--success-foreground: hsl(0 0% 100%);
+	--warning: hsl(43 96% 56%);
+	--warning-foreground: hsl(28 60% 12%);
+	--border: hsl(140 14% 16%);
+	--input: hsl(140 14% 16%);
+	--ring: hsl(122 39% 52%);
+	--chart-1: hsl(89 50% 55%); /* seeds */
+	--chart-2: hsl(122 39% 55%); /* sapling */
+	--chart-3: hsl(123 43% 48%); /* canopy */
+	--chart-4: hsl(123 46% 42%); /* overstory */
+	--chart-5: hsl(29 53% 50%); /* mulch */
+}
+
+/*
+ * UI scale (operator console polish)
+ *
+ * Spacing tokens — apply via Tailwind utilities, not raw values:
+ *   page shell        → px-6 py-4   (header/topbar; content rows in routes)
+ *   page content      → p-6         (Fleet/Mail/Agent body)
+ *   section header    → px-6 py-3   (route h1 strip)
+ *   thread/feed       → px-6 py-5   (Thread/AgentDetail timeline)
+ *   panel             → px-5 py-3   (mail filter strip, status banners)
+ *   bubble/card       → px-4 py-3   (Thread bubbles, timeline cards)
+ *   composer          → px-6 py-4   (Coordinator composer)
+ *   form input        → px-3 py-2   (textarea/input/select)
+ *
+ * Vertical rhythm:
+ *   between page sections        → gap-6
+ *   between thread turns         → gap-4
+ *   between bubble subject/body  → gap-1.5
+ *   between header items         → gap-3
+ *
+ * Typography:
+ *   route h1   → text-xl font-semibold tracking-tight
+ *   section h2 → text-base font-semibold
+ *   body       → text-sm leading-relaxed
+ *   meta       → text-xs text-muted-foreground (never smaller)
+ *
+ * Borders:
+ *   default 1px (`border` + `border-border`)
+ *   dashed only for system/pending bubbles
+ *   rounded-md for inputs/buttons; rounded-xl for cards/panels
+ */
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground text-sm leading-relaxed antialiased;
+	}
+}
+
+/* Run workspace: consistent navigation, readable content and responsive panels. */
+:root { --background: hsl(60 16% 97%); --radius: 0.75rem; }
+.dark { --background: hsl(150 13% 8%); --card: hsl(150 12% 11%); --popover: hsl(150 12% 11%); }
+body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+.workspace-shell { display: flex; height: 100dvh; overflow: hidden; }
+.workspace-sidebar { width: 220px; flex: none; display: flex; flex-direction: column; padding: 30px 18px 18px; background: var(--card); border-right: 1px solid var(--border); }
+.sidebar-brand { display: inline-flex; align-self: flex-start; padding: 0 12px; }
+.sidebar-intro { color: var(--muted-foreground); font-size: 12px; padding: 7px 12px 25px; }
+.sidebar-new-run { margin: 0 8px 30px; min-height: 42px; }
+.workspace-nav { display: flex; flex-direction: column; gap: 6px; }
+.workspace-nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 9px; color: var(--muted-foreground); font-weight: 500; transition: background 150ms, color 150ms; }
+.workspace-nav-link:hover { background: var(--muted); color: var(--foreground); }
+.workspace-nav-link[aria-current="page"] { background: color-mix(in srgb, var(--primary) 11%, transparent); color: var(--primary); }
+.workspace-nav-link[aria-current="page"]::after { content: ""; width: 5px; height: 5px; border-radius: 100%; background: currentColor; margin-left: auto; }
+.sidebar-footer { margin-top: auto; padding: 18px 10px 4px; border-top: 1px solid var(--border); }
+.sidebar-footer p { color: var(--muted-foreground); font-size: 11px; line-height: 1.8; padding-top: 14px; }
+.workspace-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.workspace-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 32px; min-height: 84px; background: var(--card); border-bottom: 1px solid var(--border); flex: none; }
+.workspace-eyebrow { font-size: 10px; font-weight: 650; letter-spacing: .16em; color: var(--muted-foreground); margin-bottom: 4px; }
+.workspace-header-tools { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.run-picker { display: flex; align-items: center; gap: 12px; max-width: 410px; }
+.run-picker select { width: 280px; text-overflow: ellipsis; }
+.workspace-main { flex: 1; min-height: 0; overflow: auto; outline: none; }
+.workspace-alert { padding: 12px 32px; color: var(--destructive); border-bottom: 1px solid var(--border); background: var(--card); }
+.mobile-new-run, .workspace-mobile-footer { display: none; }
+.skip-link { position: fixed; top: -100px; left: 12px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--primary); color: var(--primary-foreground); }
+.skip-link:focus { top: 12px; }
+.run-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; padding: 12px 32px; background: var(--card); border-bottom: 1px solid var(--border); flex: none; }
+.run-toolbar-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--muted-foreground); font-size: 12px; }
+.run-toolbar-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.run-toolbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.run-notice { width: 100%; padding-top: 2px; font-size: 12px; color: var(--muted-foreground); }
+.status-chip { display: inline-flex; align-items: center; gap: 7px; border-radius: 100px; padding: 4px 10px; font-size: 11px; line-height: 1.5; font-weight: 600; white-space: nowrap; background: var(--muted); color: var(--muted-foreground); }
+.status-chip::before { content: ""; height: 5px; width: 5px; border-radius: 100%; background: currentColor; }
+.status-working, .status-running, .status-active { background: color-mix(in srgb, var(--primary) 11%, transparent); color: var(--primary); }
+.status-done, .status-completed { background: color-mix(in srgb, var(--success) 10%, transparent); color: var(--success); }
+.status-blocked, .status-failed { background: color-mix(in srgb, var(--destructive) 9%, transparent); color: var(--destructive); }
+.status-paused, .status-queued { background: color-mix(in srgb, var(--warning) 13%, transparent); color: hsl(33 80% 32%); }
+.dark .status-paused, .dark .status-queued { color: var(--warning); }
+.overview-page { max-width: 1440px; margin: auto; padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+.page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.page-heading h1 { font-size: clamp(23px, 2.2vw, 30px); font-weight: 650; letter-spacing: -.035em; line-height: 1.25; }
+.page-heading p { color: var(--muted-foreground); margin-top: 8px; font-size: 13px; line-height: 1.7; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.panel-heading h2 { font-size: 14px; font-weight: 650; }
+.panel-heading p { margin-top: 3px; font-size: 12px; color: var(--muted-foreground); }
+.panel-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--primary); white-space: nowrap; }
+.overview-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.overview-stat { padding: 20px 22px; }
+.overview-stat-label { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted-foreground); }
+.overview-stat-value { font-size: 31px; font-weight: 650; letter-spacing: -.04em; line-height: 1.2; margin-top: 13px; }
+.overview-stat-caption { font-size: 11px; color: var(--muted-foreground); margin-top: 4px; }
+.overview-bottom { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(280px,1fr); gap: 20px; }
+.attention-banner { display: flex; gap: 14px; align-items: center; padding: 16px 20px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--warning) 38%, transparent); background: color-mix(in srgb, var(--warning) 7%, var(--card)); }
+.attention-banner p { font-size: 12px; color: var(--muted-foreground); margin-top: 2px; }
+.agent-toolbar { padding: 16px 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.agent-filters { display: flex; gap: 4px; flex-wrap: wrap; }
+.agent-filter { font-size: 12px; padding: 7px 10px; border-radius: 7px; color: var(--muted-foreground); }
+.agent-filter[aria-pressed="true"] { background: var(--secondary); color: var(--foreground); font-weight: 600; }
+.agent-search { max-width: 210px; min-width: 150px; }
+.agent-name-link { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; color: var(--foreground); }
+.agent-name-link:hover { color: var(--primary); text-decoration: underline; }
+.agent-avatar { display: inline-flex; justify-content: center; align-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--secondary); color: var(--primary); flex: none; }
+.welcome-panel { padding: 40px; max-width: 850px; }
+.welcome-panel h1 { font-size: clamp(27px,3vw,40px); line-height: 1.2; letter-spacing: -.04em; font-weight: 650; max-width: 580px; margin: 18px 0; }
+.welcome-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 30px; }
+.welcome-option { padding: 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); transition: border-color 150ms; }
+.welcome-option:hover { border-color: var(--primary); }
+.welcome-option strong { display: block; margin: 10px 0 5px; }
+.welcome-option p { font-size: 12px; color: var(--muted-foreground); line-height: 1.7; }
+.conversation-surface { background: var(--card); }
+@media (min-width: 1500px) { .workspace-sidebar { width: 240px; } .overview-page { padding: 36px 44px; } }
+@media (max-width: 1050px) {
+	.workspace-sidebar { width: 185px; padding-left: 10px; padding-right: 10px; }
+	.workspace-header, .run-toolbar { padding-left: 24px; padding-right: 24px; }
+	.overview-page { padding: 24px; }
+	.overview-bottom { grid-template-columns: minmax(0,1fr); }
+	.run-picker label { display: none; }
+	.run-picker select { width: 240px; }
+}
+@media (max-width: 760px) {
+	.workspace-shell { flex-direction: column; }
+	.workspace-sidebar { width: 100%; padding: 10px 12px 0; border-right: none; border-bottom: 1px solid var(--border); }
+	.sidebar-brand, .sidebar-intro, .sidebar-new-run, .sidebar-footer { display: none; }
+	.workspace-nav { flex-direction: row; overflow-x: auto; gap: 2px; padding-bottom: 10px; }
+	.workspace-nav-link { white-space: nowrap; font-size: 12px; padding: 9px 11px; gap: 7px; }
+	.workspace-nav-link[aria-current="page"]::after { display: none; }
+	.workspace-header { min-height: 70px; padding: 12px 16px; gap: 12px; }
+	.workspace-header-tools { gap: 8px; }
+	.run-picker select { width: 160px; max-width: 35vw; }
+	.mobile-new-run { display: inline-flex; }
+	.workspace-eyebrow { display: none; }
+	.run-toolbar { padding: 12px 16px; gap: 10px; }
+	.run-toolbar-meta { gap: 10px; }
+	.overview-page { padding: 22px 16px; gap: 18px; }
+	.page-heading { flex-wrap: wrap; }
+	.overview-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+	.overview-stat { padding: 16px; }
+	.panel-heading, .agent-toolbar { padding: 16px; }
+	.welcome-panel { padding: 24px; }
+	.welcome-options { grid-template-columns: 1fr; }
+	.attention-banner { flex-wrap: wrap; padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
